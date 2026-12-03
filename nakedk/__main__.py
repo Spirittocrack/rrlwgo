@@ -1,0 +1,12 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# -----------------------------------------------------------------
+# nakedk/__main__.py - naked-k-analysis core price-action engine
+# (c) 2026 William-Trader (https://github.com/William-Trader)
+# WM: NKA-5EE7AFA9
+# SPDX-License-Identifier: LicenseRef-NKA-Personal-1.0
+# Removing this mark violates the license.
+# -----------------------------------------------------------------
+from .cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

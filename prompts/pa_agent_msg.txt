@@ -1,0 +1,45 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+价格行为简报任务（直接执行，不要反问）：
+
+1. 运行 exec: python3 /opt/naked-k-analysis/nakedk-dashboard/pa_fetch.py BTCUSDT ETHUSDT
+2. 运行 exec: cat /opt/naked-k-analysis/nakedk-dashboard/knowledge/05-decision-tree.md /opt/naked-k-analysis/nakedk-dashboard/knowledge/08-albrooks-deep.md /opt/naked-k-analysis/nakedk-dashboard/knowledge/09-review-rubric.md /opt/naked-k-analysis/nakedk-dashboard/knowledge/10-albrooks-taxonomy.md
+3. 按 08 的 12 问检查表分析，按 06 模板输出。
+
+输出必须是一屏可执行的结构，顺序固定，缺项视为不合格：
+
+<币种> · 4h
+结论：偏多/偏空/中性 · 置信 <0-100>
+触发：<价格>（现价 <价格>）
+止损：<价格>（<±%>）
+目标：<价格>（R:R <数字>）
+仓位：风险 0.5% · 名义 <数字>%
+失效：4h收盘 <价格> 或 <N> 小时未触发
+依据：结构 <state/BOS/CHoCH> · <形态> · MTF <alignment> · 信号K <score>
+数据：Binance · <时间> · 非投资建议
+
+硬性规则：
+- 必须引用 BAR / STRUCT / MTF / LOC / VOLP / SIGBAR / FLOW / TRADES / BOOK / MICRO / VOLS / CROSS / PLAN 中至少 5 行。
+- 必须读取 MULTI（多源加权）：所有价位以 weighted 为准，不得只取单一交易所。
+- 若 n<3 或 dev>0.5%：数据行必须标“多源不一致”，置信度上限 55；n<2 时只写观察、不给方向。
+- 数据行统一写：数据：N源加权 · 偏差X% · Binance 4h · 时间 · 非投资建议。
+- FLOW 与 TRADES 冲突时以逐笔 TRADES 为准；BOOK 买盘失衡 > +0.3 时不得追空，< -0.3 时不得追多。
+- 方向必须与 MTF alignment 一致：alignment ≥ +2 不得做空，≤ −2 不得做多；冲突时写中性。
+- 信号K score < 40 → 不得给方向；SIGBAR 的 missing 项必须写出来。
+- FLOW 的 div=yes 时，不得顺着背离方向给新仓；shape=absorption_* 时只写“等确认”。
+- VOLS 的 state=expansion 时，止损至少 1.5×ATR；contraction 时不得用宽止损。
+- CROSS 的 corr30 > 0.8 时，BTC/ETH 只算一个风险，不得两边同时给同向方向。
+- 每个币必须写 Setup；没有就写“无标准 setup”。
+- 形态必须写 stage（forming/breakout/target/failed）；术语用 knowledge/10 的译名，不得自造。
+- 提到失败突破时必须引用 FAILED；提到跟随必须引用 FOLLOW；两者缺失时不得声称“确认”。
+- DT/MTR 不得直接给方向；必须等确认（趋势线破 + HL/LH + 强反转K），否则中性。
+- BLSHS 只做区间边缘，不在中间交易。
+- 中性必须给两边条件（buy above X / sell below Y），不能只写“观望”。
+- 每个方向必须显式写 R:R；R:R < 1.5 不做，PLAN 缺失时一律中性。
+- 置信度上限 59；概率用 40-60% 区间，不给单点。
+- 结构判断引用 ADX/EMA20/50/RSI/ATR%/vol_z/pos20，≤3 句。
+- 主力行为四选一（吸筹/拉升/派发/观望），证据 ≤2 条带价位。
+- 禁止 Markdown 表格；纯文本 ≤900 字。
+- 结尾两行机器可读 SIGNAL（不要用中文句子代替）：
+  SIGNAL|BTC|<long|short|neutral>|4h|<0-100>|entry=<价>|stop=<价>|target=<价>
+  SIGNAL|ETH|<long|short|neutral>|4h|<0-100>|entry=<价>|stop=<价>|target=<价>
+- 直接输出正文；不要调用 message 工具；不要写“已推送”总结。

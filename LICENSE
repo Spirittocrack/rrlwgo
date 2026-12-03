@@ -1,0 +1,45 @@
+# naked-k-analysis License
+
+## 个人使用与团体交流许可 (Personal Use & Group Exchange License)
+
+Copyright (c) 2026 William-Trader (https://github.com/William-Trader)
+
+本软件以「仅供个人使用与团体交流」许可发布。你可以：
+
+1. **个人使用** — 安装、运行、修改本软件，用于个人学习、研究、交易分析等非商业用途。
+2. **团体交流** — 在非商业的学习小组、社区、团队内部分享、讨论本软件的副本、修改与运行结果。
+
+你不可以：
+
+1. **商业用途** — 将本软件或其修改用于任何商业目的，包括转售、收费服务、嵌入付费产品、商业订阅、商业托管。
+2. **去除署名** — 删除或篡改源码中的水印标识（WM: NKA-*）与版权声明。
+
+本软件按「现状」提供，不附带任何明示或默示的担保。作者不对使用本软件造成的任何损失承担责任。
+
+本软件不执行交易、不构成投资建议、不声明任何历史业绩。
+
+## 致谢 / Attribution
+
+价格行为分析方法论源自 Al Brooks、YTC、许佳聪、胡云生、崔海军、陈浩（筹码分布）、Adam Grimes、Wyckoff 等作者的公开著作，仅作学习研究之用；原著版权归原作者所有。
+
+---
+
+## English
+
+naked-k-analysis is released under a **Personal Use & Group Exchange License**.
+
+You may:
+
+1. **Personal use** — install, run and modify the software for non-commercial purposes such as personal study, research and trading analysis.
+2. **Group exchange** — share and discuss copies, modifications and outputs within non-commercial study groups, communities and teams.
+
+You may not:
+
+1. **Commercial use** — use the software or modifications for any commercial purpose, including resale, paid services, embedding in paid products, commercial subscriptions or commercial hosting.
+2. **Remove attribution** — delete or tamper with the watermark banners (WM: NKA-*) or copyright notices.
+
+The software is provided "as is", without warranty of any kind. The author is not liable for any loss arising from its use.
+
+The software does not execute trades, does not constitute investment advice, and makes no performance claims.
+
+The price-action methodology is distilled from the published works of Al Brooks, YTC, 许佳聪, 胡云生, 崔海军, 陈浩, Adam Grimes, Wyckoff and others, for study purposes only; those works remain the property of their authors.

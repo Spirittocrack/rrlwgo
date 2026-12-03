@@ -1,0 +1,17 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# -----------------------------------------------------------------
+# nakedk/__init__.py - naked-k-analysis core price-action engine
+# (c) 2026 William-Trader (https://github.com/William-Trader)
+# WM: NKA-E95B31BA
+# SPDX-License-Identifier: LicenseRef-NKA-Personal-1.0
+# Removing this mark violates the license.
+# -----------------------------------------------------------------
+"""naked-k-analysis: zero-dependency price-action analysis.
+
+Public API:
+    nakedk.features.features_from_klines
+    nakedk.signals.stance
+    nakedk.fetch.summarise
+    nakedk.score.evaluate
+"""
+__version__ = "1.0.0"

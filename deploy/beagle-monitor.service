@@ -1,0 +1,19 @@
+# 2.1.1 起停用，勿 enable：旧 1m/5m 事件监控链路，已由计划生命周期取代。
+# 保留文件仅供追溯/回滚；禁止 systemctl enable --now。见 deploy/INVENTORY.md。
+[Unit]
+Description=Beagle price-action market monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/naked-k-analysis/beagle-app
+Environment=BEAGLE_CONFIG=/opt/naked-k-analysis/beagle-app/config/beagle.json
+ExecStart=/usr/bin/python3 -m beagle monitor --config /opt/naked-k-analysis/beagle-app/config/beagle.json
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

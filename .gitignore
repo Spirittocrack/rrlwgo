@@ -1,0 +1,47 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+__pycache__/
+*.pyc
+.DS_Store
+*.bak-*
+*.log
+data/
+beagle.db
+.beagle.env
+*.sqlite
+
+# runtime state (blocked sources, caches) — not tracked
+state/
+
+# runtime sqlite state (created by fetch/signal smoke runs)
+ai_state.db
+patterns.db
+*.db
+
+# local LLM credentials/config (example file is tracked, local is not)
+config/llm.local.json
+
+# user drawings (runtime state)
+drawings.json
+
+# 通用密钥 / 本地环境 / 私钥（避免误提交真实凭据）
+*.key
+.env
+.env.*
+*.env
+*.pem
+id_rsa*
+
+# .DS_Store 已在文件开头忽略（macOS 元数据）
+
+# 回测冻结快照需入库：覆盖上面的 data/ 规则，放行 research/data 目录及其快照文件
+!research/data/
+!research/data/*.json.gz
+!research/data/manifest.json
+
+!research/data/forward_audit/
+!research/data/forward_audit/*.json.gz
+!research/data/forward_audit/manifest.json
+
+!research/data/transfer_pa/
+!research/data/transfer_pa/*.json.gz
+!research/data/transfer_pa/manifest.json

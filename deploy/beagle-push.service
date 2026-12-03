@@ -1,0 +1,15 @@
+# 2.1.1 起停用，勿 enable（旧推送桥）。
+# 保留文件仅供追溯/回滚；禁止 systemctl enable --now。见 deploy/INVENTORY.md。
+[Unit]
+Description=Beagle alert push bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/opt/naked-k-analysis/beagle-app
+Environment=BEAGLE_CONFIG=/opt/naked-k-analysis/beagle-app/config/beagle.json
+EnvironmentFile=-/opt/naked-k-analysis/beagle-app/.beagle.env
+Environment=PATH=/home/ubuntu/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -m beagle push --send
